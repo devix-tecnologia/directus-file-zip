@@ -24,7 +24,8 @@
     "format": "prettier --write .",
     "lint": "prettier --check .",
     "typecheck": "tsc --noEmit -p ./tsconfig.esm.json",
-    "validate": "directus-extension validate"
+    "validate": "directus-extension validate",
+    "nomes": "padroes nomes-vedados"
   },
   "author": "Devix Tecnologia Ltda.",
   "contributors": [
@@ -46,6 +47,7 @@
     "pnpm": ">=10"
   },
   "devDependencies": {
+    "@devix-tecnologia/padroes": "^0.6.0",
     "@directus/extensions": "^4.1.0",
     "@directus/types": "^18.1.0",
     "@semantic-release/git": "^11.0.1",
@@ -54,6 +56,7 @@
     "@types/node": "^26.6.5",
     "assert": "^2.1.0",
     "dotenv": "^18.0.9",
+    "lefthook": "^2.3.2",
     "prettier": "^3.9.10",
     "semantic-release": "^25.0.9",
     "taskin": "^5.3.2",

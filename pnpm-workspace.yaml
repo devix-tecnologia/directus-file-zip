@@ -1,6 +1,7 @@
 onlyBuiltDependencies:
   - better-sqlite3
   - esbuild
+  - lefthook
 
 overrides:
   joi@>=18.0.0 <18.3.1: ^18.3.1

@@ -22,6 +22,10 @@ jobs:
       - name: Use CI npmrc
         run: cp .npmrc.ci .npmrc
       - run: pnpm install --frozen-lockfile
+      - name: Nomes vedados
+        run: pnpm exec padroes nomes-vedados --ci
+        env:
+          NOMES_VEDADOS: ${{ secrets.NOMES_VEDADOS }}
       - run: pnpm lint
       - run: pnpm typecheck
       - name: Security audit
