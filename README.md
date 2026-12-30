@@ -1,4 +1,6 @@
-# Directus File Zip
+![directus-file-zip](docs/banner.png)
+
+# @devix-tecnologia/directus-file-zip
 
 [![npm version](https://badge.fury.io/js/%40devix-tecnologia%2Fdirectus-file-zip.svg)](https://badge.fury.io/js/%40devix-tecnologia%2Fdirectus-file-zip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -38,7 +40,7 @@ PUBLIC_URL=http://localhost:8055  # Your Directus instance URL
 
 ## 📖 Usage
 
-### �� Inside Directus Backend (Extension Endpoint)
+### 🔌 Inside Directus Backend (Extension Endpoint)
 
 Use this approach when creating Directus extensions or hooks:
 
