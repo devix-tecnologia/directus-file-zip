@@ -4,9 +4,11 @@ import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import AdmZip from 'adm-zip';
 import { readdir } from 'fs/promises';
+import { toTemporaryFileName, toUniqueFileName } from './temporaryFileName.js';
 
 export class BaseZipFiles {
   protected _tempFolder: string;
+  private _usedNames = new Set<string>();
 
   constructor() {
     this._tempFolder = resolve(tmpdir(), 'directus-zip-files', randomUUID());
@@ -37,7 +39,13 @@ export class BaseZipFiles {
   }
 
   protected getFileFullPath(filename: string) {
-    return resolve(this._tempFolder, filename);
+    return resolve(this._tempFolder, toTemporaryFileName(filename));
+  }
+
+  protected reserveFilePath(filename: string) {
+    return this.getFileFullPath(
+      toUniqueFileName(toTemporaryFileName(filename), this._usedNames),
+    );
   }
 
   protected emptyTempFolder() {

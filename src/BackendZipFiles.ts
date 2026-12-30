@@ -14,7 +14,7 @@ export default class BackendZipFiles extends BaseZipFiles {
       throw new Error('You must provide ApiExtensionContext in the config parameter');
 
     this._ApiExtensionContext = config.ApiExtensionContext;
-    this._filesUUID = filesUUID;
+    this._filesUUID = [...new Set(filesUUID)];
     this._defaultStorage = config.storage ?? 'local';
     this.createTempFolder();
   }
@@ -71,7 +71,7 @@ export default class BackendZipFiles extends BaseZipFiles {
     const { stream, file, stat } = await assetsService.getAsset(fileUUID, {
       transformationParams: {},
     });
-    let writeStream = createWriteStream(this.getFileFullPath(file.filename_download));
+    let writeStream = createWriteStream(this.reserveFilePath(file.filename_download));
     stream.pipe(writeStream);
     return new Promise((resolve, reject) => {
       writeStream.on('finish', resolve);

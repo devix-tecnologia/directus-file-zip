@@ -1,5 +1,4 @@
 import type { IDirectusFile, IZipConfig } from './types/types.js';
-import { resolve } from 'path';
 import { createWriteStream } from 'node:fs';
 import axios from 'axios';
 import { readFile } from 'node:fs/promises';
@@ -21,7 +20,7 @@ export default class RemoteZipFiles extends BaseZipFiles {
 
     this._token = config.accessToken;
     this._baseURL = config.baseURL;
-    this._filesUUID = filesUUID;
+    this._filesUUID = [...new Set(filesUUID)];
     this.createTempFolder();
   }
 
@@ -54,8 +53,7 @@ export default class RemoteZipFiles extends BaseZipFiles {
   private async downloadFile(fileUUID: string): Promise<void> {
     const fileDetails = await this.getFileDetails(fileUUID);
     const url = `${this._baseURL}/assets/${fileUUID}?download`;
-    const destFile = resolve(
-      this._tempFolder,
+    const destFile = this.reserveFilePath(
       fileDetails.data.filename_download ?? fileDetails.data.filename_disk,
     );
     const writer = createWriteStream(destFile);
