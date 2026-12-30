@@ -1,6 +1,6 @@
 {
   "name": "@devix-tecnologia/directus-file-zip",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Creates a zip from files and saves to Directus Assets.",
   "type": "module",
   "main": "./dist/esm/index.mjs",
