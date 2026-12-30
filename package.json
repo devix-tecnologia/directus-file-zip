@@ -3,8 +3,8 @@
   "version": "3.0.0",
   "description": "Creates a zip from files and saves to Directus Assets.",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/cjs/types/index.d.ts",
+  "main": "./dist/esm/index.mjs",
+  "types": "./dist/esm/types/index.d.ts",
   "files": [
     "dist/**/*"
   ],
@@ -18,14 +18,15 @@
     "test:single": "vitest run --reporter=verbose",
     "clean": "rm -rf ./dist",
     "build": "pnpm run clean && pnpm run build:esm",
-    "build:esm": "tsc -p ./tsconfig.esm.json && mv dist/esm/index.js dist/esm/index.mjs",
+    "build:esm": "tsc -p ./tsconfig.build.json && mv dist/esm/index.js dist/esm/index.mjs",
     "prepack": "pnpm run build",
     "semantic-release": "semantic-release",
     "format": "prettier --write .",
     "lint": "prettier --check .",
     "typecheck": "tsc --noEmit -p ./tsconfig.esm.json",
     "validate": "directus-extension validate",
-    "nomes": "padroes nomes-vedados"
+    "nomes": "padroes nomes-vedados",
+    "banner": "devix-marca banner docs/banner.html"
   },
   "author": "Devix Tecnologia Ltda.",
   "contributors": [
@@ -47,6 +48,7 @@
     "pnpm": ">=10"
   },
   "devDependencies": {
+    "@devix-tecnologia/marca": "^0.2.0",
     "@devix-tecnologia/padroes": "^0.6.0",
     "@directus/extensions": "^4.1.0",
     "@directus/types": "^18.1.0",
@@ -57,6 +59,7 @@
     "assert": "^2.1.0",
     "dotenv": "^18.0.9",
     "lefthook": "^2.3.2",
+    "playwright": "~1.64.1",
     "prettier": "^3.9.10",
     "semantic-release": "^25.0.9",
     "taskin": "^5.3.2",
@@ -68,8 +71,7 @@
   },
   "dependencies": {
     "adm-zip": "^0.6.1",
-    "axios": "^1.22.0",
-    "better-sqlite3": "^13.0.3"
+    "axios": "^1.22.0"
   },
   "publishConfig": {
     "type": "git",
@@ -78,14 +80,8 @@
   },
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/esm/types/index.d.ts",
-        "default": "./dist/esm/index.mjs"
-      },
-      "require": {
-        "types": "./dist/cjs/types/index.d.ts",
-        "default": "./dist/cjs/index.js"
-      }
+      "types": "./dist/esm/types/index.d.ts",
+      "default": "./dist/esm/index.mjs"
     }
   }
 }

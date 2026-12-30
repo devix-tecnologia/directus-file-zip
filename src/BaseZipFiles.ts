@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import AdmZip from 'adm-zip';
 import { readdir } from 'fs/promises';
-import { toTemporaryFileName, toUniqueFileName } from './temporaryFileName.js';
+import { toTemporaryFileName, toUniqueFileName } from './temporary-file-name/index.js';
 
 export class BaseZipFiles {
   protected _tempFolder: string;
