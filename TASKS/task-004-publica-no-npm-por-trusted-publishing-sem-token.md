@@ -1,6 +1,6 @@
 # 🧩 Task 004 — Publica no npm por trusted publishing, sem token
 
-- Status: pending
+- Status: in-progress
 - Type: chore
 - Assignee: sidarta
 
@@ -10,12 +10,12 @@ O workflow de release passa a publicar pela identidade OIDC do GitHub Actions, c
 
 ## Tasks
 
-<!-- [x] feito · [ ] em aberto · [ ] ... — adiado: <razão> para o que se decidiu não fazer -->
-
-- [ ] Task 1
-- [ ] Task 2
-- [ ] Task 3
+- [x] Job `release` com `id-token: write` e sem `NPM_TOKEN`, no molde dos projetos recentes
+- [ ] Trusted publisher do pacote no npm, ligado ao `release.yml` deste repositório
+- [ ] Primeira versão publicada pelo workflow
+- [ ] Segredo `NPM_TOKEN` apagado do repositório, depois da primeira publicação
 
 ## Notes
 
-Add any relevant notes or links here.
+- Feita sobre a branch da task-003.
+- O npm usado pelo semantic-release é o 11.21.1; o trusted publishing pede 11.5.1 ou mais novo.
